@@ -1,4 +1,4 @@
-Significant-whitespace parsing is possible in Pegasus by making use of the `#STATE{}` code regions.
+Significant Whitespace parsing is possible in Pegasus by making use of the `#STATE{}` code regions.
 
 The principal is that you can make a rule (called `INDENTATION` below) that looks for a certain number of spaces.  This rule can be varied by entering and exiting rules which modify the number of spaces to match.
 
@@ -19,7 +19,7 @@ UNINDENT
 
 ***
 
-Here is a working prototype of significant-whitespace parsing:
+Here is a working prototype of significant whitespace parsing:
 
 Significant.peg:
 ```
