@@ -66,7 +66,7 @@ Expressions
 ### Character Matching Expressions
 
 * String `'foo'` or `"bar"`: String expressions match a string literally.
-* Character Class `[a-z]`: Matches a single character that is withing the character class.
+* Character Class `[a-z]`: Matches a single character that is within the character class.
 * Wildcard `.`: Wildcard expressions match any single character.
 
 Strings and character classes can be marked as case-insensitive by suffixing the string or class with the letter `i`.  For example, `"foo"i 'bar'i [baz]i`
