@@ -1,4 +1,3 @@
-
 # Installing
 
 The easiest way to get a copy of Pegasus is to install the [Pegasus NuGet package](http://nuget.org/packages/Pegasus) in Visual Studio.
@@ -15,8 +14,8 @@ To mark a file as a 'PegGrammar' simple select the file in the solution explorer
 
 **Math.peg**: A mathematic expression evaluator.  Enhanced to ignore whitespace, report errors, and memoize where needed.
 
-    @namespace MyProject
-    @classname ExpressionParser
+    @namespace PegExamples
+    @classname MathExpressionParser
     @using Pegasus.Common
 
     start
