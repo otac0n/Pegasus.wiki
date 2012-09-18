@@ -1,4 +1,4 @@
 # Topics
-* [Getting Started](Getting-Started)
-* [Syntax Guide](Syntax-Guide)
-* [Significant Whitespace Parsing](Significant-Whitespace-Parsing)
+* [Getting Started](wiki/Getting-Started)
+* [Syntax Guide](wiki/Syntax-Guide)
+* [Significant Whitespace Parsing](wiki/Significant-Whitespace-Parsing)
