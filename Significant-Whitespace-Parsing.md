@@ -17,7 +17,7 @@ UNINDENT
   = #STATE{ state["Indentation"] -= 4; }
 ```
 
-It would be feasible to use a `Stack<int>` rather than a simple `int` in order to allow variable sized indentation, but this has been omitted for simplicity.
+It would be feasible to use an immutable `Stack<int>` rather than a simple `int` in order to allow variable sized indentation, but (since .NET doesn't have an immutable generic stack out of the box) this has been omitted for simplicity.
 
 ***
 
