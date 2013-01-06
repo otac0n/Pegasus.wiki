@@ -5,7 +5,7 @@ The principal is that you can make a rule (called `INDENTATION` below) that look
 The gist of the idea is:
 ```
 program
-  = #STATE{ state["Indentation"] = 0 } otherRules
+  = #STATE{ state["Indentation"] = 0; } otherRules
 
 INDENTATION
   = spaces:" "* &{ spaces.Count == state["Indentation"] }
@@ -16,6 +16,8 @@ INDENT
 UNINDENT
   = #STATE{ state["Indentation"] -= 4; }
 ```
+
+It would be feasible to use a `Stack<int>` rather than a simple `int` in order to allow variable sized indentation, but this has been omitted for simplicity.
 
 ***
 
