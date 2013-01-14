@@ -79,7 +79,8 @@ Strings and character classes can be marked as case-insensitive by suffixing the
 * Choice `a / b / c`: Choice expressions provide options for parsing.  They are evaluated consecutively.
 * Assertions `!a &b`: Assertion expressions act as look-aheads.  They only peek at the parsing subject, they do not advance the cursor.
 * Code Assertions `!{foo} &{bar}`: Code assertions are similar to regular assertions. They represent C# code that returns a Boolean value, rather than performing a look-ahead.
-* Repetition `a? b+ c*`: Repetition expressions allow another expression to be repeated.
+* Repetition `a? b+ c* d<3> e<2,> f<1,5>`: Repetition expressions allow another expression to be repeated.
+* Delimited Repetition `a<0,,",">`: Repetition expressions also support a delimiter that will match (and consume) in between each repeated match.
 * Parenthesis `( ... )`: Parenthesis are used to group expressions.
 * Type `(<type> ... )`: Type expressions allow *part* of a rule to have a certain return type.  This has the same meaning as having a type for a rule, except it is constrained to the expression wrapped by the parenthesis.
 
