@@ -24,3 +24,10 @@ You have two options: partial classes or the `@members` setting.  The `@members`
     }
 
     someRule = c:. &{ this.IsCharAwesome(c) }
+
+## How do I make an expression return a string when it is already returning something else?
+
+Sequence expressions will return strings, unless they are typed and followed by a code expression.  You can change any other expression into a sequence expression by putting an empty string at the beginning.
+
+    returnsList   <List<string>> = other*
+    returnsString <string>       = "" other*
