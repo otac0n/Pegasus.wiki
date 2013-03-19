@@ -29,5 +29,5 @@ You have two options: partial classes or the `@members` setting.  The `@members`
 
 Sequence expressions will return strings, unless they are typed and followed by a code expression.  You can change any other expression into a sequence expression by putting an empty string at the beginning.
 
-    returnsList   <List<string>> = other*
-    returnsString <string>       = "" other*
+    returnsList   = other*
+    returnsString = "" other*
