@@ -1,4 +1,4 @@
-# How do I embed complex logic in a code expression?
+## How do I embed complex logic in a code expression?
 
 You do so by wrapping the body in an extra set of curly braces.
 
