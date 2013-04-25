@@ -31,3 +31,30 @@ Sequence expressions will return strings, unless they are typed and followed by 
 
     returnsList   = other*
     returnsString = "" other*
+
+## How do I emit non-fatal errors and warnings from my parser?
+
+Make use of the stateful parsing.
+
+    @using System.Linq
+    @members
+    {
+        private static void AddError(Cursor state, string message)
+        {
+            var existing = state["errors"] as IList<MyError>;
+            var newList = existing == null ? new List<MyError>() : existing.ToList();
+            newList.Add(new MyError
+            {
+                Line = state.Line,
+                Column = state.Column,
+                Message = message,
+            });
+            state["errors"] = newList.AsReadOnly();
+        }
+    }
+
+    start<MyResult>
+      = stuff:stuff { new MyResult { Stuff = stuff, Errors = state["errors"] } }
+
+    stuff
+      = foo:("foo" / "bar") #STATE{ AddError(state, "An error occured: " + foo); }
