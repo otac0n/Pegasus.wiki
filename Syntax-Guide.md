@@ -1,3 +1,5 @@
+This is a guide to the basic syntax of Pegasus.  For more advanced topics, see the "[How Do I... ?](wiki/How-Do-I...-%3F)" article.
+
 Grammar
 =======
 
