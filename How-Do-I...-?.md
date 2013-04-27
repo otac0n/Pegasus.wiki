@@ -11,7 +11,7 @@ You do so by wrapping the body in an extra set of curly braces.
             }
         }}
 
-## How do I include custom methods into the generated parser?
+## How do I include custom methods in the generated parser?
 
 You have two options: [partial classes](http://msdn.microsoft.com/en-us/library/wa80x488.aspx) or the `@members` setting.  The `@members` setting would be used like so:
 
