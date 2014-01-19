@@ -60,7 +60,10 @@ Rule flags are Boolean settings that are enabled on a per-rule basis.  Flags com
     rule -flag = expression
     rule <type> -flag = expression
 
-Currently, the only supported rule flag is the `-memoize` flag, which enables memoization for a particular rule.
+#### Supported flags
+
+* `-memoize` Enables memoization for the rule.
+* `-lexical` Specifies that the rule should be included in the `lexicalElements` collection whenever it is successfully parsed.
 
 Expressions
 -----------
