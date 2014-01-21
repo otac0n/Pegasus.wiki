@@ -17,7 +17,7 @@ To mark a file as a 'PegGrammar' simple select the file in the solution explorer
     @namespace PegExamples
     @classname MathExpressionParser
 
-    start
+    start <decimal>
       = _ value:additive _ EOF { value }
 
     additive <decimal> -memoize
