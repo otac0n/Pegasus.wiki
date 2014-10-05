@@ -13,7 +13,7 @@ INDENTATION
 INDENT
   = #STATE{ state["Indentation"] += 4; }
 
-UNINDENT
+UNDENT
   = #STATE{ state["Indentation"] -= 4; }
 ```
 
@@ -33,7 +33,7 @@ Significant.peg:
 program <object>
   = #STATE{ state["Indentation"] = 0; } s:statements eof { s }
 
-statements <IList<object>>
+statements
   = line+
 
 line <object>
@@ -41,18 +41,18 @@ line <object>
 
 statement <object>
   = s:simpleStatement eol { s }
-  / "if" __ n:name ":" __ eol INDENT s:statements UNINDENT { new { Condition = n, Statements = s } }
-  / "def" __ n:name ":" __ eol INDENT s:statements UNINDENT { new { Name = n, Statements = s } }
+  / "if" _ n:name _? ":" eol INDENT s:statements UNDENT { new { Condition = n, Statements = s } }
+  / "def" _ n:name _? ":" eol INDENT s:statements UNDENT { new { Name = n, Statements = s } }
 
 simpleStatement <object>
-  = a:name "=" __ b:name { new { LValue = a, Expression = b } }
+  = a:name _? "=" _? b:name { new { LValue = a, Expression = b } }
 
 name
-  = n:([a-zA-Z] [a-zA-Z0-9]*) __ { n }
+  = n:([a-zA-Z] [a-zA-Z0-9]*) { n }
 
-__ = [ \t]*
+_ = [ \t]+
 
-eol = comment? ("\r\n" / "\n\r" / "\r" / "\n" / eof)
+eol = _? comment? ("\r\n" / "\n\r" / "\r" / "\n" / eof)
 
 comment = "//" [^\r\n]*
 
@@ -64,7 +64,7 @@ INDENTATION
 INDENT
   = #STATE{ state["Indentation"] += 4; }
 
-UNINDENT
+UNDENT
   = #STATE{ state["Indentation"] -= 4; }
 ```
 
@@ -109,4 +109,4 @@ if a:
     def q:
         a = c
 c = d
-````
+```
