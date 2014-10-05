@@ -18,17 +18,21 @@ Settings are specified in one of three ways:
 
 ### Supported settings
 
-* `@namespace` Specifies the namespace in which the parser class will be placed.  
-* `@accessibility` Specifies the accessibility of the generated class.  
-* `@classname` Specifies the name of the generated class.  
-* `@using` Adds a using directive to the generated class file. (Multiple Allowed)  
-* `@members` Allows for the definition of additional class members.  
+* `@namespace` Specifies the namespace in which the parser class will be placed.
+* `@accessibility` Specifies the accessibility of the generated class.
+* `@classname` Specifies the name of the generated class.
+* `@resources` Specifies the resources class to be used for resource based strings.
+* `@start` Specifies the starting rule.  Defaults to the first rule in the grammar.
+* `@using` Adds a using directive to the generated class file. (Multiple Allowed)
+* `@members` Allows for the definition of additional class members.
 
 ### Combined Example
 
     @namespace MyProject.Parsers
     @accessibility internal
     @classname MyParser
+    @resources MyProject.Properties.Resources
+    @start startingRule
     @using System.Linq
     @using { Foo = System.String }
     @members
@@ -75,6 +79,8 @@ Expressions
 * Wildcard `.`: Wildcard expressions match any single character.
 
 Strings and character classes can be marked as case-insensitive by suffixing the string or class with the letter `i`.  For example, `"foo"i 'bar'i [baz]i`
+
+Strings can be read from resources by suffixing the string with the letter `r`.  The string to be parsed is then read from the grammar's resources, specified via the `@resources` setting described above.
 
 ### Control Flow Expressions
 
