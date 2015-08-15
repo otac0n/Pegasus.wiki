@@ -12,7 +12,9 @@ To mark a file as a 'PegGrammar' simple select the file in the solution explorer
 
 # Examples
 
-**Math.peg**: A mathematical expression evaluator.  Enhanced to ignore whitespace, report errors, and memoize where needed.
+## Math.peg
+
+A mathematical expression evaluator.  Enhanced from the readme to ignore whitespace, report errors, and memoize where needed.
 
     @namespace PegExamples
     @classname MathExpressionParser
@@ -42,3 +44,52 @@ To mark a file as a 'PegGrammar' simple select the file in the solution explorer
     EOF
       = !.
       / unexpected:. #ERROR{ "Unexpected character '" + unexpected + "'." }
+
+## AMEX.peg
+
+American Express CSV parser, supporting strings containing newlines and double quotes.
+
+    file <IList<object>>
+      = l:line<1,, eol> eol eof { l }
+
+    line<object>
+      = date:        bare   ","
+                     string ","
+        description: string ","
+        cardholder:  string ","
+        account:     string ","
+                     string ","
+                     string ","
+        amount:      bare   ","
+                     string ","
+                     string ","
+        details:     string ","
+        merchant:    string ","
+        address1:    string ","
+        address2:    string ","
+                     string ","
+                     string ","
+                     string
+      {
+        new { date, description, cardholder, account, amount, details, merchant, address1, address2 }
+      }
+
+    end
+      = "," / eol
+
+    bare
+      = '' (!end.) *
+
+    string
+      = '"' c:char* '"' { string.Concat(c) }
+      / &end            { null }
+
+    char
+      = c:[^"\\] { c }
+      / '\\' c:. { c }
+
+    eol
+      = '\r\n' / '\n'
+
+    eof
+      = !.
