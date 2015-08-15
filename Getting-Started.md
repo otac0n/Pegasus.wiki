@@ -78,7 +78,7 @@ American Express CSV parser, supporting strings containing newlines and double q
       = "," / eol
 
     bare
-      = '' (!end.) *
+      = '' (!end .)*
 
     string
       = '"' c:char* '"' { string.Concat(c) }
