@@ -53,9 +53,9 @@ The basic syntax of a rule is:
 
 ### Rule Types
 
-By default, rules have a return type of `string`.  This can be modified by specifying a type for the rule, like so:
+By default, rules infer their return type.  For sequence expressions this is `string`, but this can be modified by specifying a type for the rule, like so:
 
-    name <type> = expression
+    name <type> = expression { ... }
 
 ### Rule Flags
 
