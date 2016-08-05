@@ -68,6 +68,8 @@ Rule flags are Boolean settings that are enabled on a per-rule basis.  Flags com
 
 * `-memoize` Enables memoization for the rule.
 * `-lexical` Specifies that the rule should be included in the `lexicalElements` collection whenever it is successfully parsed.
+* `-public` Specifies that this rule will be made a public entry point for the grammar.
+* `-export` Specifies that this rule will be included in this grammar's exported rules.
 
 Expressions
 -----------
@@ -98,8 +100,9 @@ Strings can be read from resources by suffixing the string with the letter `r`. 
 ### State and Error Handling Expressions
 
 * Code `{ code }`: Code expressions contain C# code that specifies the result of an expression.  Code expressions must come at the end of a sequence.
-* Error `#ERROR{ code }`: Error-type code expressions throw a `System.FormatException` with the error message specified by the code section.  The exception that is thrown will also have the `Data["cursor"]` property set, so that the location of the error can be determined.
-* State `#STATE{ code; }`: State-type code expressions allow for stateful parsing.  The code in a state-type code expression is allowed to modify the `state` object in a way that supports backtracking and memoization.  State expressions may appear anywhere in a rule definition.
+* Error `#error{ code }`: Error-type code expressions throw a `System.FormatException` with the error message specified by the code section.  The exception that is thrown will also have the `Data["cursor"]` property set, so that the location of the error can be determined.
+* State `#{ code; }`: State-type code expressions allow for stateful parsing.  The code in a state-type code expression is allowed to modify the `state` object in a way that supports backtracking and memoization.  State expressions may appear anywhere in a rule definition.
+* Parse `#parse{ code }`: Parse-type code expressions not only allow mutation of the cursor like state expressions, but also return a `ParseResult<T>`, allowing the integration of more complex parsing logic.  The canonical example of this would be using an exported rule from another Pegasus parser.
 
 Miscellaneous
 -------------
