@@ -5,16 +5,16 @@ The principal is that you can make a rule (called `INDENTATION` below) that look
 The gist of the idea is:
 ```
 program
-  = #STATE{ state["Indentation"] = 0; } otherRules
+  = #{ state["Indentation"] = 0; } otherRules
 
 INDENTATION
   = spaces:" "* &{ spaces.Count == state["Indentation"] }
 
 INDENT
-  = #STATE{ state["Indentation"] += 4; }
+  = #{ state["Indentation"] += 4; }
 
 UNDENT
-  = #STATE{ state["Indentation"] -= 4; }
+  = #{ state["Indentation"] -= 4; }
 ```
 
 It would be feasible to use an immutable `Stack<int>` rather than a simple `int` in order to allow variable sized indentation, but (since .NET doesn't have an immutable generic stack out of the box) this has been omitted for simplicity.
@@ -31,7 +31,7 @@ Significant.peg:
 @using System.Linq
 
 program <object>
-  = #STATE{ state["Indentation"] = 0; } s:statements eof { s }
+  = #{ state["Indentation"] = 0; } s:statements eof { s }
 
 statements
   = line+
@@ -62,10 +62,10 @@ INDENTATION
   = spaces:" "* &{ spaces.Count == state["Indentation"] }
 
 INDENT
-  = #STATE{ state["Indentation"] += 4; }
+  = #{ state["Indentation"] += 4; }
 
 UNDENT
-  = #STATE{ state["Indentation"] -= 4; }
+  = #{ state["Indentation"] -= 4; }
 ```
 
 Program.cs
