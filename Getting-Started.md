@@ -43,7 +43,7 @@ A mathematical expression evaluator.  Enhanced from the readme to ignore whitesp
 
     EOF
       = !.
-      / unexpected:. #ERROR{ "Unexpected character '" + unexpected + "'." }
+      / unexpected:. #error{ "Unexpected character '" + unexpected + "'." }
 
 ## AMEX.peg
 
