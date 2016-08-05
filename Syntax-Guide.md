@@ -23,6 +23,7 @@ Settings are specified in one of three ways:
 * `@classname` Specifies the name of the generated class.
 * `@resources` Specifies the resources class to be used for resource based strings.
 * `@start` Specifies the starting rule.  Defaults to the first rule in the grammar.
+* `@trace` Enables or disables tracing. Defaults to false.
 * `@using` Adds a using directive to the generated class file. (Multiple Allowed)
 * `@members` Allows for the definition of additional class members.
 
@@ -33,6 +34,7 @@ Settings are specified in one of three ways:
     @classname MyParser
     @resources MyProject.Properties.Resources
     @start startingRule
+    @trace true
     @using System.Linq
     @using { Foo = System.String }
     @members
