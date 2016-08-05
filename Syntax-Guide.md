@@ -98,7 +98,7 @@ Strings can be read from resources by suffixing the string with the letter `r`. 
 ### State and Error Handling Expressions
 
 * Code `{ code }`: Code expressions contain C# code that specifies the result of an expression.  Code expressions must come at the end of a sequence.
-* Error `#ERROR{ code }`: Error-type code expressions are a special type of code expressions.  The result of an error expression becomes an error message for an exception.  Error-type code expressions must also come at the end of sequences.
+* Error `#ERROR{ code }`: Error-type code expressions throw a `System.FormatException` with the error message specified by the code section.  The exception that is thrown will also have the `Data["cursor"]` property set, so that the location of the error can be determined.
 * State `#STATE{ code; }`: State-type code expressions allow for stateful parsing.  The code in a state-type code expression is allowed to modify the `state` object in a way that supports backtracking and memoization.  State expressions may appear anywhere in a rule definition.
 
 Miscellaneous
