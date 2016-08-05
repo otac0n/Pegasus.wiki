@@ -1,4 +1,4 @@
-Significant Whitespace parsing is possible in Pegasus by making use of the state (`#{}`) code regions.
+Significant Whitespace parsing is possible in Pegasus by making use of state (`#{}`) code regions.
 
 The principal is that you can make a rule (called `INDENTATION` below) that looks for a certain number of spaces.  This rule can be varied by entering and exiting rules which modify the number of spaces to match.
 
