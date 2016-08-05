@@ -57,4 +57,26 @@ Make use of the stateful parsing.
       = stuff:stuff { new MyResult { Stuff = stuff, Errors = state["errors"] } }
 
     stuff
-      = foo:("foo" / "bar") #STATE{ AddError(state, "An error occured: " + foo); }
+      = foo:("foo" / "bar") #{ AddError(state, "An error occured: " + foo); }
+
+## How do I reference an exported rule from another parser?
+
+You can use the `-export` flag to make a rule visible in a grammar's exported rules collection:
+
+    @namespace ExportExample
+    @classname Library
+
+    expression <YourType> -export = 'OK' { new YourType() }
+
+This can then be used from another parser like so:
+
+    @namespace ExportExample
+    @classname Consumer
+    @members
+    {
+        private readonly Library library = new Library();
+    }
+
+    delimitedExpression <YourType> = '{' x:importedExpression '}' { x }
+
+    importedExpression <YourType> = #parse{ this.library.Exported.Expression(ref state) }
