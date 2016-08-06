@@ -66,7 +66,7 @@ You can use the `-export` flag to make a rule visible in a grammar's exported ru
     @namespace ExportExample
     @classname Library
 
-    expression <YourType> -export = 'OK' { new YourType() }
+    Expression <YourType> -export = 'OK' { new YourType() }
 
 This can then be used from another parser like so:
 
