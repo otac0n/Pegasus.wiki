@@ -21,6 +21,7 @@ Settings are specified in one of three ways:
 * `@namespace` Specifies the namespace in which the parser class will be placed.
 * `@accessibility` Specifies the accessibility of the generated class.
 * `@classname` Specifies the name of the generated class.
+* `@ignorecase` Specifies that the default behavior of the parser with regards to case sensitivity.
 * `@resources` Specifies the resources class to be used for resource based strings.
 * `@start` Specifies the starting rule.  Defaults to the first rule in the grammar.
 * `@trace` Enables or disables tracing. Defaults to false.
@@ -32,6 +33,7 @@ Settings are specified in one of three ways:
     @namespace MyProject.Parsers
     @accessibility internal
     @classname MyParser
+    @ignorecase true
     @resources MyProject.Properties.Resources
     @start startingRule
     @trace true
@@ -82,7 +84,7 @@ Expressions
 * Character Class `[a-z]`: Matches a single character that is within the character class.
 * Wildcard `.`: Wildcard expressions match any single character.
 
-Strings and character classes can be marked as case-insensitive by suffixing the string or class with the letter `i`.  For example, `"foo"i 'bar'i [baz]i`
+Strings and character classes can be marked as case-insensitive by suffixing the string or class with the letter `i`.  For example, `"foo"i 'bar'i [baz]i`  Or, they can be marked as case-sensitive by suffixing the string or class with the letter `s`.
 
 Strings can be read from resources by suffixing the string with the letter `r`.  The string to be parsed is then read from the grammar's resources, specified via the `@resources` setting described above.
 
