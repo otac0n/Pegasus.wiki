@@ -3,7 +3,7 @@
 
 * Significantly improved the memory usage and performance of grammars that use left-recursion.
 * Re-implemented code expressions using the .NET Compiler Platform, allowing for unbalanced curly braces. **BREAKING**
-* Positive assertion expressions (both `&{}` and `&expr`) now return the parse result rather than an empty string.  **BREAKING**
+* Positive assertions (`&expr`) now return the parse result rather than an empty string.  **BREAKING**
 * Added composite grammar support:
     * `#parse{}` expressions
     * `-export` and `-public` flags
