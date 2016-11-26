@@ -21,7 +21,7 @@ Settings are specified in one of three ways:
 * `@namespace` Specifies the namespace in which the parser class will be placed.
 * `@accessibility` Specifies the accessibility of the generated class.
 * `@classname` Specifies the name of the generated class.
-* `@ignorecase` Specifies that the default behavior of the parser with regards to case sensitivity.
+* `@ignorecase` Specifies the default behavior of the parser with regards to case sensitivity.
 * `@resources` Specifies the resources class to be used for resource based strings.
 * `@start` Specifies the starting rule.  Defaults to the first rule in the grammar.
 * `@trace` Enables or disables tracing. Defaults to false.
@@ -72,8 +72,8 @@ Rule flags are Boolean settings that are enabled on a per-rule basis.  Flags com
 
 * `-memoize` Enables memoization for the rule.
 * `-lexical` Specifies that the rule should be included in the `lexicalElements` collection whenever it is successfully parsed.
-* `-public` Specifies that this rule will be made a public entry point for the grammar.
-* `-export` Specifies that this rule will be included in this grammar's exported rules.
+* `-export` Specifies that this rule will be included in this grammar's exported rules. Use this to make the rule available to other parsers in a convenient format.  This is primarily used for `#parse{}` expressions.
+* `-public` Specifies that a public entry point will be made for this rule. Use this if it makes sense to parse an entire string using this rule.  This could be used to provide user-input validation for primitive values supported by your parser.
 
 Expressions
 -----------
