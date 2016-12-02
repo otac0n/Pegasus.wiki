@@ -6,7 +6,7 @@ The easiest way to get a copy of Pegasus is to install the [Pegasus NuGet packag
 
 # Setting Up Your Project
 
-Once you have the package installed, files in your project marked as 'PegGrammar' in the properties window will be compiled to their respective `.peg.cs` parser classes during each build.  These parser classes will be automatically included in compilation, so there is no need to include the `.peg.cs` files yourself.
+Once you have the package installed, files in your project marked as 'PegGrammar' in the properties window will be compiled to their respective parser classes during each build.
 
 To mark a file as a 'PegGrammar' simply select the file in the solution explorer, hit F4 (to bring up the properties window), and choose 'PegGrammar' from the 'Build Action' drop-down.
 
