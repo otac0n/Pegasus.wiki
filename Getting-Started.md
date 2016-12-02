@@ -10,6 +10,8 @@ Once you have the package installed, files in your project marked as 'PegGrammar
 
 To mark a file as a 'PegGrammar' simply select the file in the solution explorer, hit F4 (to bring up the properties window), and choose 'PegGrammar' from the 'Build Action' drop-down.  If the build action is not available, you may need to reload your project.
 
+A [Visual Studio Extension](https://marketplace.visualstudio.com/items?itemName=JohnGietzen.Pegasus) is available that includes an item template for new grammars.
+
 # Examples
 
 ## Math.peg
