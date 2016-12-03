@@ -25,4 +25,5 @@
     * Fixed/improved error messages.
     * Included the Workbench in NuGet package, under tools.
 * Relaxed some errors to warnings when they won't crash the parser.
+* Relaxed the restriction on `#error{}` expressions requiring them to appear at the end of a sequence.
 * Exposed the syntax highlighting classes used for the Workbench and the Visual Studio extension.
