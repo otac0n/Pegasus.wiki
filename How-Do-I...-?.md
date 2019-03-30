@@ -63,14 +63,14 @@ Make use of the stateful parsing.
 
 You can use the `-export` flag to make a rule visible in a grammar's exported rules collection:
 
-    @namespace ExportExample
+    @namespace PegExamples
     @classname Library
 
     Expression <YourType> -export = 'OK' { new YourType() }
 
 This can then be used from another parser like so:
 
-    @namespace ExportExample
+    @namespace PegExamples
     @classname Consumer
     @members
     {
