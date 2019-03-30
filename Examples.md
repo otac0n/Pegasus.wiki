@@ -4,6 +4,7 @@ This example parses JSON formatted text strictly according to the spec.
 
 ```
 // Based on the spec from https://www.json.org/
+@namespace PegExamples
 @using System.Linq;
 
 any <object> = _ v:value _ EOF { v }
@@ -61,7 +62,7 @@ A mathematical expression evaluator.  Enhanced from the readme to ignore whitesp
     @namespace PegExamples
     @classname MathExpressionParser
 
-    start <decimal>
+    start <double>
       = _ value:additive _ EOF { value }
 
     additive <double> -memoize
@@ -95,6 +96,8 @@ A mathematical expression evaluator.  Enhanced from the readme to ignore whitesp
 # AMEX_CSV.peg
 
 American Express CSV parser, supporting strings containing newlines and double quotes.
+
+    @namespace PegExamples
 
     file <IList<object>>
       = l:line<1,, eol> eol eof { l }
