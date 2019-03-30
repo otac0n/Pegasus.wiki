@@ -30,7 +30,7 @@ Settings are specified in one of three ways:
 
 ### Combined Example
 
-    @namespace MyProject.Parsers
+    @namespace PegExamples.Foo
     @accessibility internal
     @classname MyParser
     @ignorecase true
