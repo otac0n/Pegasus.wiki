@@ -25,7 +25,7 @@ Here is a working prototype of significant whitespace parsing:
 
 Significant.peg:
 ```
-@namespace Pegasus.Demos
+@namespace PegExamples
 @classname SignificantWhitespaceParser
 @using Pegasus.Common
 @using System.Linq
