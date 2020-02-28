@@ -95,9 +95,15 @@ Strings can be read from resources by suffixing the string with the letter `r`. 
 * Labeled `foo:a`: Labeled expressions store a parse result for use in code assertions and expressions.
 * Sequence `a b c`: Sequence expressions match each component consecutively.
 * Choice `a / b / c`: Choice expressions provide options for parsing.  They are evaluated consecutively.
-* Assertions `!a &b`: Assertion expressions act as look-aheads.  They only peek at the parsing subject, they do not advance the cursor.
-* Code Assertions `!{foo} &{bar}`: Code assertions are similar to regular assertions. They represent C# code that returns a Boolean value, rather than performing a look-ahead.
+* Assertions `!a &b`: Assertion expressions act as look-aheads.  They peek at the parsing subject, and do not logically advance the cursor (although internally they do use a cursor).
+* Code Assertions `!{foo} &{bar}`: Code assertions are similar to regular assertions, except they represent C# code that returns a Boolean value, rather than performing a look-ahead.
 * Repetition `a? b+ c* d<3> e<2,> f<1,5>`: Repetition expressions allow another expression to be repeated.
+  - `expr<3>` matches an expression exactly three times.
+  - `expr<2,>` matches an expression two or more times. Greedy.
+  - `expr<1,5>` matches an expression one to five times. Greedy.
+  - `expr?` matches an expression one or zero times. Equivalent to `expr<0,1>`.
+  - `expr+` matches an expression one or more times. Equivalent to `expr<1,>`.
+  - `expr*` matches an expression zero or more times. Equivalent to `expr<0,>`.
 * Delimited Repetition `a<0,,",">`: Repetition expressions also support a delimiter that will match (and consume) in between each repeated match.
 * Parenthesis `( ... )`: Parenthesis are used to group expressions.
 * Type `(<type> ... )`: Type expressions allow *part* of a rule to have a certain return type.  This has the same meaning as having a type for a rule, except it is constrained to the expression wrapped by the parenthesis.
