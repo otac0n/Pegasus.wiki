@@ -32,6 +32,22 @@ Sequence expressions will return strings, unless they are typed and followed by 
     returnsList   = other*
     returnsString = "" other*
 
+## How do I emit helpful error message from my parser?
+
+Create a rule that expects EOF (end-of-file), with an alternate case so that it doesn't find an EOF, calls `#error{}` with information about what it found instead of the EOF. You probably want to wrap the captured text in `Regex.Escape` so that invisible characters like newlines will be reported as `\n` instead of just putting a line-break in your error message.
+
+Report a single unexpected character:
+
+    EOF = !.
+        / unexpected:. 
+            #error{ $"Unexpected '{Regex.Escape(unexpected)}' at line {state.Line}, col {state.Column - 1}" }
+
+Match an unexpected keyword or token (everything up to the next space/tab/newline):
+
+    EOF = !.
+        / unexpected:("" [^ \t\r\n]+) 
+            #error{ $"Unexpected '{Regex.Escape(unexpected)}' at line {state.Line}, col {state.Column - 1}" }
+
 ## How do I emit non-fatal errors and warnings from my parser?
 
 Make use of the stateful parsing.
